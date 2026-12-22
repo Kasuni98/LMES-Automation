@@ -1,567 +1,395 @@
-# 🏥 LMES Medical Examination Automation – Selenium WebDriver
+# Selenium Login Automation Framework
 
-A Java-based Selenium WebDriver automation framework for validating key workflows of the **Medical Examination Automation Platform (LMES)** developed for **Lanka Hospitals Corporation PLC**.
+A comprehensive Selenium automation framework for testing login functionality with support for multiple user types, OTP verification, and extensive test coverage.
 
-The platform supports the medical examination lifecycle, including examinee registration, examination setup and management, doctor-related workflows, external organization operations, and role-based access. This repository contains automated UI tests designed to validate important functional, usability, and security-related behaviours across the application.
-
-The framework uses the **Page Object Model (POM)** with **TestNG** for test execution and **ExtentReports** for execution reporting.
-
-> **Note:** This repository contains automation code for a specific application environment. A valid application URL, authorized test accounts, OTP configuration, and compatible test data are required to execute the tests. So, This repository does not contain any real user credentials, OTPs, patient information, or confidential application URLs. All sensitive information has been excluded to maintain data privacy, security, and confidentiality.
-
----
-
-## 📑 Table of Contents
-
-- [Project Overview](#project-overview)
-- [Technology Stack](#technology-stack)
-- [Automation Coverage](#automation-coverage)
-- [Framework Design](#framework-design)
-- [Project Structure](#project-structure)
+## 📋 Table of Contents
 - [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Setup Instructions](#setup-instructions)
 - [Configuration](#configuration)
-- [Running the Tests](#running-the-tests)
-- [Test Reports and Screenshots](#test-reports-and-screenshots)
-- [Browser Support](#browser-support)
-- [Test Data and Security](#test-data-and-security)
+- [Updating Locators](#updating-locators)
+- [Running Tests](#running-tests)
+- [Test Coverage](#test-coverage)
+- [Viewing Reports](#viewing-reports)
 - [Troubleshooting](#troubleshooting)
-- [Future Improvements](#future-improvements)
-- [Author](#author)
 
----
+## 🔧 Prerequisites
 
-## 📌 Project Overview
+Before you begin, ensure you have the following installed:
 
-The Medical Examination Automation Platform digitizes medical examination-related operations and provides role-specific functionality for different categories of users.
+1. **Java Development Kit (JDK) 11 or higher**
+   - Download from: https://www.oracle.com/java/technologies/javase-downloads.html
+   - Verify installation: `java -version`
 
-The automation framework is intended to verify important user journeys and application behaviour, including:
+2. **Apache Maven**
+   - Download from: https://maven.apache.org/download.cgi
+   - Verify installation: `mvn -version`
 
-- Authentication and OTP verification.
-- Role-based navigation and access.
-- Examinee registration and record management.
-- Examination creation, assignment, search, and filtering.
-- Doctor profile and examination-related workflows.
-- External organization management and examination lookup.
-- Form validation, navigation, and responsive UI behaviour.
-- Security-related input and session scenarios.
+3. **IntelliJ IDEA** (or any Java IDE)
+   - Download from: https://www.jetbrains.com/idea/download/
 
-The tests are organized into reusable page classes and TestNG test classes to make the framework easier to maintain and extend.
-
----
-
-## 🧰 Technology Stack
-
-| Technology / Tool | Purpose |
-|---|---|
-| Java 11+ | Programming language |
-| Selenium WebDriver 4.28.0 | Browser automation |
-| TestNG 7.8.0 | Test organization and execution |
-| Apache Maven | Dependency and build management |
-| WebDriverManager 5.6.3 | Browser driver setup |
-| ExtentReports 5.1.1 | HTML test reporting |
-| Apache POI 5.2.5 | Excel file handling support |
-| Log4j 2.22.1 | Logging support |
-| iText 5.5.13.3 | PDF report generation support |
-| IntelliJ IDEA | Recommended development environment |
-| Google Chrome / Firefox / Microsoft Edge | Supported browsers in the driver manager |
-
----
-
-## 🧪 Automation Coverage
-
-The repository contains test classes covering the following application areas.
-
-### 🔐 1. Authentication and Login
-
-- Login page element validation.
-- Successful login flow.
-- Invalid credential handling.
-- OTP verification, including invalid and empty OTP scenarios.
-- Email field validation.
-- Password masking.
-- Forgot password link validation.
-- Login form validation and flow transitions.
-
-### 👥 2. User Management
-
-- User invitation and role selection.
-- Resending and revoking invitations.
-- Updating user roles.
-- Email and name field validation.
-- Search and tab behaviour.
-- User count and list validation.
-- Negative scenarios and access-control checks.
-
-### 📝 3. Examinee Registration
-
-- Examinee list and registration form validation.
-- Successful registration scenarios.
-- Registration with different examinee details.
-- Required field validation.
-- Date of birth and phone number validation.
-- Duplicate NIC validation.
-- Search and pagination.
-- Cancel and end-to-end registration flows.
-
-### 🩺 4. Examination Management
-
-- Examination list navigation.
-- Examinee search and status filtering.
-- Date filtering and clearing filters.
-- Starting a new examination.
-- Examination creation.
-- Assigning doctors to examination sections.
-- Required selection and validation scenarios.
-- Table, navigation, and responsive UI checks.
-
-### 👨‍⚕️ 5. Doctor Workflows
-
-- Doctor examination list navigation.
-- Examination type selection.
-- Examination table and reference number validation.
-- Search and combined filter scenarios.
-- Examination status and date filtering.
-- Doctor profile information validation.
-- Profile editing and field validation.
-- Data persistence checks.
-
-### 🏢 6. External Organization Workflows
-
-- External organization creation and management.
-- Required field and duplicate name validation.
-- Examination type selection.
-- Search and list validation.
-- External organization examination lookup.
-- Passport number validation.
-- Filter and reset functionality.
-- Navigation, session, and responsive UI checks.
-
-### 🖥️ 7. UI/UX Validation
-
-- Page element and placeholder validation.
-- Responsive layout checks.
-- Button states and navigation.
-- Error message visibility.
-- Table and pagination behaviour.
-- Page load checks.
-- Keyboard navigation and accessibility-related checks.
-
-### 🔒 8. Security-Oriented Checks
-
-- SQL injection input scenarios.
-- Cross-site scripting (XSS) input scenarios.
-- Password masking.
-- OTP validation and handling.
-- Session management.
-- Browser history behaviour after authentication.
-- Cookie and HTTPS-related checks.
-- CSRF and rate-limiting scenarios.
-
-Security-related UI automation checks do not replace dedicated penetration testing or a professional security assessment.
-
----
-
-## 🏗️ Framework Design
-
-The project follows the **Page Object Model (POM)** design pattern.
-
-- **Page classes:** Store page locators and reusable page-level actions.
-- **Test classes:** Contain test scenarios and assertions for application workflows.
-- **Base test:** Provides shared test setup and teardown.
-- **Utilities:** Handle browser configuration, configuration properties, and reporting.
-- **TestNG:** Organizes test methods and suite execution.
-- **Test listener:** Supports test execution event handling and reporting.
-
-This separation helps reduce duplicated code and makes test maintenance more manageable when the application UI changes.
-
----
+4. **Google Chrome Browser** (or Firefox/Edge)
 
 ## 📁 Project Structure
 
-```text
-lmes-lhp-selenium-automation/
-│
+```
+selenium-login-automation/
 ├── src/
 │   ├── main/
 │   │   ├── java/
 │   │   │   ├── pages/
-│   │   │   │   ├── DashboardPage.java
-│   │   │   │   ├── DoctorExaminationPage.java
-│   │   │   │   ├── DoctorProfilePage.java
-│   │   │   │   ├── ExaminationPage.java
-│   │   │   │   ├── ExamineePage.java
-│   │   │   │   ├── ExternalOrganizationExaminationPage.java
-│   │   │   │   ├── ExternalOrganizationPage.java
-│   │   │   │   ├── LoginPage.java
-│   │   │   │   └── UserManagementPage.java
-│   │   │   │
+│   │   │   │   ├── LoginPage.java          # Login page object
+│   │   │   │   └── DashboardPage.java      # Dashboard page object
 │   │   │   └── utils/
-│   │   │       ├── ConfigReader.java
-│   │   │       ├── DriverManager.java
-│   │   │       └── ExtentManager.java
-│   │   │
+│   │   │       ├── ConfigReader.java       # Configuration reader
+│   │   │       ├── DriverManager.java      # WebDriver manager
+│   │   │       └── TestDataProvider.java   # Test data provider
 │   │   └── resources/
-│   │       └── config.properties
-│   │
+│   │       └── config.properties           # Configuration file
 │   └── test/
 │       └── java/
 │           ├── base/
-│           │   └── BaseTest.java
-│           │
-│           ├── listeners/
-│           │   └── TestListener.java
-│           │
-│           ├── tests/
-│           │   ├── DoctorExaminationTest.java
-│           │   ├── DoctorProfileTest.java
-│           │   ├── ExaminationTest.java
-│           │   ├── ExamineeRegistrationTest.java
-│           │   ├── ExternalOrganizationExaminationTest.java
-│           │   ├── ExternalOrganizationTest.java
-│           │   ├── LoginTest.java
-│           │   ├── SecurityTest.java
-│           │   ├── UIUXTest.java
-│           │   └── UserManagementTest.java
-│           │
-│           └── utils/
-│               └── TestDataProvider.java
-│
-├── screenshots/
-├── test-output/
-├── pom.xml
-├── testng.xml
-└── README.md
+│           │   └── BaseTest.java           # Base test class
+│           └── tests/
+│               ├── LoginTest.java          # Functional tests
+│               ├── UIUXTest.java           # UI/UX tests
+│               └── SecurityTest.java       # Security tests
+├── test-output/                            # Test reports
+├── screenshots/                            # Failure screenshots
+├── pom.xml                                 # Maven configuration
+├── testng.xml                              # TestNG suite configuration
+└── README.md                               # This file
 ```
 
-*Generated reports and screenshots may be created during test execution. The exact output depends on the configured reporting and listener implementation.*
+## 🚀 Setup Instructions
 
----
+### Step 1: Clone or Download the Project
 
-## 📋 Prerequisites
+1. Save all the project files in a directory named `selenium-login-automation`
 
-Install the following before running the automation suite:
+### Step 2: Open Project in IntelliJ IDEA
 
-1. **Java Development Kit (JDK) 11 or later**
-   - Verify installation:
-   ```bash
-   java -version
-   ```
+1. Open IntelliJ IDEA
+2. Click **File** → **Open**
+3. Navigate to the `selenium-login-automation` folder
+4. Click **OK**
+5. Wait for IntelliJ to import the Maven project
 
-2. **Apache Maven**
-   - Verify installation:
-   ```bash
-   mvn -version
-   ```
+### Step 3: Download Dependencies
 
-3. **A supported browser**
-   - Google Chrome
-   - Mozilla Firefox
-   - Microsoft Edge
+1. IntelliJ will automatically detect the `pom.xml` file
+2. A popup will appear asking to import Maven project - click **Import**
+3. Wait for Maven to download all dependencies (this may take a few minutes)
+4. You can also manually trigger this by right-clicking `pom.xml` → **Maven** → **Reload Project**
 
-4. **An IDE or code editor**
-   - IntelliJ IDEA is recommended.
+### Step 4: Verify Project Setup
 
-5. **Application access**
-   - A valid test environment URL.
-   - Authorized test user accounts and required OTP access.
-   - Test data suitable for the selected test scenarios.
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
-
-Navigate to the project directory:
-
-```bash
-cd lmes-lhp-selenium-automation
-```
-
-Replace `<YOUR_GITHUB_REPOSITORY_URL>` with the repository URL.
-
-### 2. Open the Project
-
-Open the project folder in IntelliJ IDEA and allow Maven to import the dependencies defined in `pom.xml`.
-
-### 3. Install Dependencies
-
-Run:
-
-```bash
-mvn clean install
-```
-
-To compile the project without executing tests:
-
-```bash
-mvn clean test-compile
-```
-
----
+1. Right-click on `pom.xml`
+2. Select **Maven** → **Reload Project**
+3. Wait for all dependencies to download
+4. Check that no errors appear in the **Maven** tab
 
 ## ⚙️ Configuration
 
-The framework reads application and browser settings from:
+### Update config.properties
 
-```text
-src/main/resources/config.properties
-```
-
-Create this file locally if it is not included in the repository. Use the following as a template and adjust the values to match your authorized test environment:
+Navigate to `src/main/resources/config.properties` and update:
 
 ```properties
-# Application Configuration
-app.url=https://your-test-environment-url
-app.timeout=10
+# IMPORTANT: Update this with your actual application URL
+app.url=YOUR_APPLICATION_URL_HERE
 
-# Browser Configuration
+# Browser configuration
 browser=chrome
 headless=false
 
 # Test Data
-valid.otp=YOUR_TEST_OTP
+valid.otp=293708
 
-# Reporting
-report.path=./test-output/reports/
-screenshot.path=./screenshots/
-
-# Window Size for Responsive Testing
-desktop.width=1920
-desktop.height=1080
-tablet.width=768
-tablet.height=1024
-mobile.width=375
-mobile.height=812
-
-# Admin Credentials
-admin.email=YOUR_ADMIN_TEST_EMAIL
-admin.password=YOUR_ADMIN_TEST_PASSWORD
-
-# External Organization Credentials
-ext_org.email=YOUR_ORGANIZATION_TEST_EMAIL
-ext_org.password=YOUR_ORGANIZATION_TEST_PASSWORD
-ext_org.otp=YOUR_ORGANIZATION_TEST_OTP
-ext_org.examination.url=https://your-test-environment-url
+# Timeout settings
+app.timeout=10
 ```
 
-**Important configuration notes:**
+### Update Test Locators
 
-- Use only authorized, non-production test accounts.
-- Do not commit real usernames, passwords, OTPs, patient details, or private environment URLs.
-- Keep `config.properties` out of version control if it contains environment-specific or sensitive values.
-- Add a safe template such as `config.properties.example` to the repository instead.
-- Ensure the configured OTP and test data are valid for the environment before execution.
+⚠️ **CRITICAL STEP**: You must update the element locators in the page objects to match your application.
 
----
+#### 1. Update LoginPage.java
 
-## ▶️ Running the Tests
+Open `src/main/java/pages/LoginPage.java` and update these locators:
 
-### Run the Configured TestNG Suite
+```java
+// Find the actual locators from your application using Chrome DevTools
+private By emailField = By.id("email");              // Change this
+private By passwordField = By.id("password");        // Change this
+private By loginButton = By.id("loginButton");       // Change this
+private By otpField = By.id("otp");                  // Change this
+private By verifyOtpButton = By.id("verifyOtp");     // Change this
+private By errorMessage = By.className("error-message"); // Change this
+```
 
-The project uses `testng.xml` to define the configured test suite.
+**How to find locators:**
+1. Open your application in Chrome
+2. Right-click on an element (e.g., email field) → **Inspect**
+3. In DevTools, right-click the highlighted HTML → **Copy** → **Copy selector**
+4. Update the locator in the code
+
+**Example:**
+```java
+// If your email field has id="userEmail"
+private By emailField = By.id("userEmail");
+
+// If your login button has class="btn-login"
+private By loginButton = By.className("btn-login");
+
+// If your element doesn't have id or class, use CSS selector or XPath
+private By loginButton = By.cssSelector("button[type='submit']");
+private By loginButton = By.xpath("//button[text()='Login']");
+```
+
+#### 2. Update DashboardPage.java
+
+Open `src/main/java/pages/DashboardPage.java` and update:
+
+```java
+private By dashboardTitle = By.className("dashboard-title");
+private By dashboardContainer = By.className("dashboard-container");
+// Update these based on your dashboard elements
+```
+
+## 🏃 Running Tests
+
+### Option 1: Run All Tests via TestNG XML
+
+1. Right-click on `testng.xml`
+2. Select **Run 'testng.xml'**
+
+### Option 2: Run Individual Test Classes
+
+1. Navigate to `src/test/java/tests/`
+2. Right-click on a test class (e.g., `LoginTest.java`)
+3. Select **Run 'LoginTest'**
+
+### Option 3: Run Specific Test Methods
+
+1. Open a test class
+2. Right-click on a specific `@Test` method
+3. Select **Run '[method name]'**
+
+### Option 4: Run via Maven Command
+
+Open Terminal in IntelliJ and run:
 
 ```bash
 mvn clean test
 ```
 
-The suite XML specifies the test classes and methods included in that suite. Check `testng.xml` when adding new test classes or methods to suite execution.
+## 📊 Test Coverage
 
-### Run a Specific Test Class
+### 1. Functional Tests (LoginTest.java)
+- ✅ Verify login page elements
+- ✅ Successful login for all 4 user types
+- ✅ Invalid credentials (7 scenarios)
+- ✅ Invalid OTP
+- ✅ Empty OTP
+- ✅ Email format validation
+- ✅ Password masking
+- ✅ Forgot password link
+- ✅ Complete login flow
+- ✅ Empty fields validation
+- ✅ OTP numeric validation
+- ✅ OTP length validation
 
-Use Maven Surefire's `-Dtest` option. For example:
+### 2. UI/UX Tests (UIUXTest.java)
+- ✅ Responsive design (Desktop, Laptop, Tablet, Mobile)
+- ✅ UI consistency
+- ✅ Placeholder text
+- ✅ Login flow transitions
+- ✅ Tab navigation
+- ✅ Error message display
+- ✅ Button states
+- ✅ Page load performance
+- ✅ Multiple screen resolutions
+- ✅ Accessibility features
 
-```bash
-mvn -Dtest=LoginTest test
-```
+### 3. Security Tests (SecurityTest.java)
+- ✅ SQL Injection prevention
+- ✅ XSS attack prevention
+- ✅ Password masking
+- ✅ OTP security
+- ✅ HTTPS protocol
+- ✅ Account lockout
+- ✅ Session management
+- ✅ Browser history security
+- ✅ CSRF protection
+- ✅ Input validation
+- ✅ Cookie security
+- ✅ Rate limiting
 
-Other examples:
+## 📈 Viewing Reports
 
-```bash
-mvn -Dtest=ExamineeRegistrationTest test
-mvn -Dtest=ExaminationTest test
-mvn -Dtest=DoctorProfileTest test
-mvn -Dtest=ExternalOrganizationTest test
-mvn -Dtest=SecurityTest test
-```
+### ExtentReports
 
-### Run Tests from IntelliJ IDEA
+After test execution:
 
-1. Open the required test class under `src/test/java/tests/`.
-2. Right-click the class or an individual `@Test` method.
-3. Select **Run**.
-4. Review the execution results in the Run window.
+1. Navigate to `test-output/ExtentReport.html`
+2. Right-click → **Open in Browser**
+3. View detailed test results with:
+   - Test execution summary
+   - Pass/Fail status
+   - Screenshots for failed tests
+   - Execution time
+   - Test steps
 
-### Headless Execution
+### TestNG Reports
 
-The Chrome, Firefox, and Edge driver configuration reads the `headless` property from `config.properties`.
+1. Navigate to `test-output/index.html`
+2. Right-click → **Open in Browser**
+3. View TestNG HTML report
 
-```properties
-headless=true
-```
+### Failed Test Screenshots
 
-Set it to `false` to run with a visible browser window.
+Failed test screenshots are saved in: `screenshots/`
 
----
+## 🛠️ Troubleshooting
 
-## 📊 Test Reports and Screenshots
+### Issue 1: Dependencies Not Downloaded
 
-The framework integrates **ExtentReports** to generate HTML execution reports.
-
-After test execution, check:
-
-```text
-test-output/
-```
-
-The ExtentReports implementation creates timestamped report directories under:
-
-```text
-test-output/reports/
-```
-
-The HTML report is named:
-
-```text
-Automation_Report.html
-```
-
-Open the generated HTML file in a browser to review the available test execution details.
-
-Screenshots are also used by the reporting and test-support utilities. Check the configured screenshot directory and the generated report directory for available captures.
-
-> Report and screenshot output can vary depending on the test listener, execution result, and current configuration.
-
----
-
-## 🌐 Browser Support
-
-The WebDriver manager contains configuration for:
-
-| Browser | Configuration value |
-|---|---|
-| Google Chrome | `chrome` |
-| Mozilla Firefox | `firefox` |
-| Microsoft Edge | `edge` |
-
-Set the required browser in `config.properties`:
-
-```properties
-browser=chrome
-```
-
-WebDriverManager is used to help configure the corresponding browser driver. Browser versions and local environment compatibility can still affect execution.
-
----
-
-## 🛡️ Test Data and Security
-
-This project is intended for authorized QA testing only.
-
-Before publishing or sharing the repository:
-
-- Remove real credentials and OTP values from configuration files.
-- Do not include real patient or medical information.
-- Do not publish confidential application URLs or internal environment details.
-- Review screenshots, HTML reports, logs, and test output for sensitive data.
-- Use dedicated test accounts and synthetic test data.
-- Keep local configuration files out of Git using `.gitignore`.
-
-Suggested `.gitignore` entries:
-
-```gitignore
-# Local environment configuration
-src/main/resources/config.properties
-
-# Build output
-target/
-
-# Test reports and generated output
-test-output/
-screenshots/
-
-# IDE files
-.idea/
-.vscode/
-
-# Operating system files
-.DS_Store
-Thumbs.db
-```
-
-If credentials have already been committed to a Git repository, removing them from the latest commit is not sufficient. Rotate or invalidate the exposed credentials and review the repository history.
-
----
-
-## 🧩 Troubleshooting
-
-### Maven dependency issues
-
-Try:
-
+**Solution:**
 ```bash
 mvn clean install -U
 ```
 
-Check your internet connection and Maven configuration if dependencies cannot be downloaded.
+### Issue 2: WebDriver Error
 
-### Browser driver issues
+**Error:** `WebDriver executable not found`
 
-- Confirm that the browser is installed.
-- Check that the installed browser version is supported by the available driver.
-- Confirm that WebDriverManager can access the internet to resolve drivers.
-- Review the console output for driver initialization errors.
+**Solution:**
+- The framework uses WebDriverManager which auto-downloads drivers
+- Ensure you have internet connection
+- If issue persists, manually download ChromeDriver from: https://chromedriver.chromium.org/
 
-### Element not found
+### Issue 3: Element Not Found
 
-- Confirm that the application is accessible.
-- Verify the locator in the relevant page class.
-- Inspect the current application DOM using browser Developer Tools.
-- Check whether the element is inside an iframe or appears after an asynchronous operation.
-- Review the configured timeout and wait strategy.
+**Error:** `NoSuchElementException`
 
-### Login or OTP failures
+**Solution:**
+1. Verify locators in LoginPage.java and DashboardPage.java match your application
+2. Use Chrome DevTools to inspect elements
+3. Increase timeout in config.properties: `app.timeout=20`
 
-- Confirm that the test account is active and authorized.
-- Check that the configured OTP mechanism and test data are valid.
-- Ensure the application environment is available.
-- Avoid reusing expired or environment-specific OTP values.
+### Issue 4: Tests Running in Wrong Browser
 
-### Test data conflicts
+**Solution:**
+Update `config.properties`:
+```properties
+browser=chrome  # or firefox, edge
+```
 
-Some scenarios create or update application records. Use suitable test data, check whether records already exist, and restore modified data when required.
+### Issue 5: Application URL Not Set
+
+**Error:** Tests fail to navigate to application
+
+**Solution:**
+Update `config.properties`:
+```properties
+app.url=https://your-actual-application-url.com
+```
+
+## 🔍 Finding Element Locators
+
+### Using Chrome DevTools:
+
+1. Open your application in Chrome
+2. Press `F12` or right-click → **Inspect**
+3. Click the **Select Element** tool (top-left of DevTools)
+4. Click on the element you want to locate
+5. In the Elements tab, the HTML will be highlighted
+6. Right-click the highlighted HTML → **Copy** → Choose:
+   - **Copy selector** (for CSS selector)
+   - **Copy XPath** (for XPath)
+
+### Common Locator Strategies:
+
+```java
+// By ID (Best - if available)
+By.id("email")
+
+// By Name
+By.name("username")
+
+// By Class Name
+By.className("login-btn")
+
+// By CSS Selector
+By.cssSelector("input[type='email']")
+By.cssSelector(".form-control.email-input")
+
+// By XPath
+By.xpath("//input[@id='email']")
+By.xpath("//button[contains(text(), 'Login')]")
+
+// By Link Text
+By.linkText("Forgot Password?")
+
+// By Partial Link Text
+By.partialLinkText("Forgot")
+```
+
+## 📝 Test Data
+
+### User Credentials:
+
+```java
+1. Admin User:
+   Email: kasuninanayakkara1@gmail.com
+   Password: 9Lk9Kn#r@2
+   Dashboard: Admin Dashboard
+
+2. Help Desk User:
+   Email: kasuninanayakkara777@gmail.com
+   Password: 9Lk9Kn#r@2
+   Dashboard: Help Desk Dashboard
+
+3. Doctor User:
+   Email: kaznynanayakkara285@gmail.com
+   Password: 9Lk9Kn#r@2
+   Dashboard: Doctor Dashboard
+
+4. Organization User:
+   Email: vidurangachathura@gmail.com
+   Password: 9Lk9Kn#r@2
+   Dashboard: Organization Dashboard
+```
+
+### Valid OTP: `293708`
+
+## 🎯 Best Practices Used
+
+1. **Page Object Model (POM)**: Separates page elements and actions
+2. **Data-Driven Testing**: Uses TestNG DataProvider
+3. **Reusable Components**: BaseTest class with common setup
+4. **Explicit Waits**: WebDriverWait for better synchronization
+5. **ExtentReports**: Beautiful HTML reports with screenshots
+6. **Configuration Management**: Properties file for easy configuration
+7. **Screenshot on Failure**: Automatic screenshot capture
+8. **Parallel Execution Ready**: TestNG XML supports parallel execution
+
+## 📚 Additional Resources
+
+- [Selenium Documentation](https://www.selenium.dev/documentation/)
+- [TestNG Documentation](https://testng.org/doc/documentation-main.html)
+- [ExtentReports Documentation](https://www.extentreports.com/)
+- [Maven Documentation](https://maven.apache.org/guides/)
+
+## 🤝 Support
+
+If you encounter any issues:
+1. Check the Troubleshooting section
+2. Verify all locators are correctly updated
+3. Ensure config.properties has the correct application URL
+4. Check that all Maven dependencies are downloaded
 
 ---
 
-## 🔮 Future Improvements
-
-Potential areas for extending the framework include:
-
-- Centralized environment and secret management.
-- More reusable explicit wait utilities.
-- Expanded cross-browser execution.
-- CI/CD integration.
-- Parallel execution after test isolation is established.
-- Improved test data creation and cleanup.
-- Consolidated execution dashboards and trend reporting.
-- Additional API-level and accessibility testing.
-
----
-
-## 👩‍💻 Author
-
-**Kasuni Nanayakkara**  
-Software Quality Assurance Engineer
-
----
-
-*Project: Medical Examination Automation Platform (LMES)*  
-*Automation: Selenium WebDriver | Java | TestNG | Maven*
-
-## 🤝 Project Association
-
-This project was developed as part of the QA automation activities associated with **Novestra (Pvt) Ltd**, for the Medical Examination Automation Platform developed for **Lanka Hospitals Corporation PLC**.
+**Happy Testing! 🚀**

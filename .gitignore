@@ -1,0 +1,32 @@
+# Maven build outputs & downloaded files
+target/
+
+# TestNG, Extent reports & failure screenshots
+test-output/
+screenshots/
+
+# Logs & temporary compile/debug dumps
+*.log
+compile_debug.txt
+compile_error.txt
+compile_output.log
+debug_error.txt
+minimal_output.log
+simple_compile.log
+test_compile*.txt
+test_compile*.log
+test_output*.txt
+test_results.txt
+test_run.txt
+
+# IDE & editor metadata
+.classpath
+.project
+.settings/
+.vscode/
+.idea/
+*.iml
+
+# OS files
+Thumbs.db
+Desktop.ini

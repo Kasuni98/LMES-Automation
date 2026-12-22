@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Login Automation Test Suite" parallel="false" verbose="1">
+
+    <parameter name="browser" value="chrome"/>
+
+    <!-- Listeners for reporting -->
+    <listeners>
+        <listener class-name="listeners.TestListener" />
+    </listeners>
+
+    <!-- Functional Tests -->
+    <test name="Login Functionality Tests" preserve-order="true">
+        <classes>
+            <class name="tests.LoginTest">
+                <methods>
+                    <include name="testLoginPageElements"/>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testLoginWithInvalidCredentials"/>
+                    <include name="testLoginWithInvalidOTP"/>
+                    <include name="testEmptyOTP"/>
+                    <include name="testEmailFieldValidation"/>
+                    <include name="testPasswordMasking"/>
+                    <include name="testForgotPasswordLink"/>
+                    <include name="testCompleteLoginFlow"/>
+                    <include name="testLoginButtonWithEmptyFields"/>
+                    <include name="testOTPNumericValidation"/>
+                    <include name="testOTPLengthValidation"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- UI/UX Tests -->
+    <test name="UI/UX Tests" preserve-order="true">
+        <classes>
+            <class name="tests.UIUXTest">
+                <methods>
+                    <include name="testLoginPageResponsiveness"/>
+                    <include name="testUIConsistency"/>
+                    <include name="testPlaceholderText"/>
+                    <include name="testLoginFlowTransitions"/>
+                    <include name="testTabNavigation"/>
+                    <include name="testErrorMessageDisplay"/>
+                    <include name="testButtonStates"/>
+                    <include name="testPageLoadPerformance"/>
+                    <include name="testResponsiveDesign"/>
+                    <include name="testAccessibilityFeatures"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Security Tests -->
+    <test name="Security Tests" preserve-order="true">
+        <classes>
+            <class name="tests.SecurityTest">
+                <methods>
+                    <include name="testSQLInjectionPrevention"/>
+                    <include name="testXSSPrevention"/>
+                    <include name="testPasswordMasking"/>
+                    <include name="testOTPSecurity"/>
+                    <include name="testHTTPSProtocol"/>
+                    <include name="testAccountLockout"/>
+                    <include name="testSessionManagement"/>
+                    <include name="testBrowserHistorySecurity"/>
+                    <include name="testCSRFProtection"/>
+                    <include name="testInputValidation"/>
+                    <include name="testCookieSecurity"/>
+                    <include name="testRateLimiting"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- User Management Tests -->
+    <test name="User Management Tests" preserve-order="true">
+        <classes>
+            <class name="tests.UserManagementTest">
+                <methods>
+                    <include name="testInviteUserRoles"/>
+                    <include name="testResendInvite"/>
+                    <include name="testUpdateUserRole"/>
+                    <include name="testRevokeInvite"/>
+                    <include name="testTabPersistenceOnRefresh"/>
+                    <include name="testUserCountIncrement"/>
+                    <include name="testUserInAllUsersTab"/>
+                    <include name="testInviteNegativeScenarios"/>
+                    <include name="testCancelInviteFlow"/>
+                    <include name="testSearchNonExistent"/>
+                    <include name="testInviteWithNetworkDelay"/>
+                    <include name="testEmailValidationScenarios"/>
+                    <include name="testNameValidationScenarios"/>
+                    <include name="testPageHeader"/>
+                    <include name="testInviteButtonStyle"/>
+                    <include name="testEmptyStateActiveUsers"/>
+                    <include name="testTabVisualState"/>
+                    <include name="testModalFocus"/>
+                    <include name="testSQLInjection"/>
+                    <include name="testXSSInjection"/>
+                    <include name="testHttpsProtocol"/>
+                    <include name="testBreadcrumbDashboard"/>
+                    <include name="testMobileResponsiveness"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Examinee Registration Tests -->
+    <test name="Examinee Registration Tests" preserve-order="true">
+        <classes>
+            <class name="tests.ExamineeRegistrationTest">
+                <methods>
+                    <include name="testNavigationToCreateExaminee"/>
+                    <include name="testSuccessfulRegistration"/>
+                    <include name="testSearchFunctionality"/>
+                    <include name="testPagination"/>
+                    <include name="testCancelRegistration"/>
+                    <include name="testRequiredFields"/>
+                    <include name="testDuplicateNIC"/>
+                    <include name="testInvalidDOB"/>
+                    <include name="testUIUXElements"/>
+                    <include name="testButtonStates"/>
+                    <include name="testSearchSecurity"/>
+                    <include name="testXSSSecurity"/>
+                    <include name="testMobileResponsiveness"/>
+                    <include name="testTabletResponsiveness"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- ==================== NEW: EXTERNAL ORGANIZATION TESTS ==================== -->
+    <test name="External Organization Tests" preserve-order="true">
+        <classes>
+            <class name="tests.ExternalOrganizationTest">
+                <methods>
+                    <!-- Functional Tests - Positive -->
+                    <include name="testNavigateToAddNewPage"/>
+                    <include name="testSuccessfulOrganizationCreation"/>
+                    <include name="testSuccessfulCreationMinimalDescription"/>
+                    <include name="testSuccessfulCreationLongDescription"/>
+                    <include name="testMultipleOrganizationCreation"/>
+                    <include name="testCancelButtonFunctionality"/>
+
+                    <!-- Functional Tests - Negative -->
+                    <include name="testRequiredFieldValidationEmptyForm"/>
+                    <include name="testRequiredFieldValidationMissingName"/>
+                    <include name="testRequiredFieldValidationMissingDescription"/>
+                    <include name="testValidationExtremelyLongInput"/>
+                    <include name="testDuplicateOrganizationName"/>
+
+                    <!-- UI/UX Tests -->
+                    <include name="testUIElementsOnAddNewPage"/>
+                    <include name="testPlaceholderText"/>
+                    <include name="testListPageUIElements"/>
+                    <include name="testButtonStates"/>
+                    <include name="testPageLoadPerformance"/>
+
+                    <!-- Responsiveness Tests -->
+                    <include name="testResponsiveDesignListPage"/>
+                    <include name="testResponsiveDesignAddNewPage"/>
+
+                    <!-- Navigation Tests -->
+                    <include name="testBreadcrumbNavigation"/>
+                    <include name="testBackButtonNavigation"/>
+                    <include name="testDirectUrlAccess"/>
+
+                    <!-- Security Tests -->
+                    <include name="testXSSPrevention"/>
+                    <include name="testSQLInjectionPrevention"/>
+                    <include name="testSessionSecurity"/>
+                    <include name="testHTTPSProtocol"/>
+
+                    <!-- Search Functionality Tests -->
+                    <include name="testSearchFunctionality"/>
+                    <include name="testSearchNonExistent"/>
+                    <include name="testSearchClear"/>
+
+                    <!-- End-to-End Flow Tests -->
+                    <include name="testEndToEndCreationFlow"/>
+                    <include name="testEndToEndCancelFlow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
