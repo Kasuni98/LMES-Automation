@@ -1,4 +1,4 @@
-# LMES Medical Examination Automation – Selenium WebDriver
+# 🏥 LMES Medical Examination Automation – Selenium WebDriver
 
 A Java-based Selenium WebDriver automation framework for validating key workflows of the **Medical Examination Automation Platform (LMES)** developed for **Lanka Hospitals Corporation PLC**.
 
@@ -10,7 +10,7 @@ The framework uses the **Page Object Model (POM)** with **TestNG** for test exec
 
 ---
 
-## Table of Contents
+## 📑 Table of Contents
 
 - [Project Overview](#project-overview)
 - [Technology Stack](#technology-stack)
@@ -30,7 +30,7 @@ The framework uses the **Page Object Model (POM)** with **TestNG** for test exec
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
 The Medical Examination Automation Platform digitizes medical examination-related operations and provides role-specific functionality for different categories of users.
 
@@ -49,7 +49,7 @@ The tests are organized into reusable page classes and TestNG test classes to ma
 
 ---
 
-## Technology Stack
+## 🧰 Technology Stack
 
 | Technology / Tool | Purpose |
 |---|---|
@@ -67,11 +67,11 @@ The tests are organized into reusable page classes and TestNG test classes to ma
 
 ---
 
-## Automation Coverage
+## 🧪 Automation Coverage
 
 The repository contains test classes covering the following application areas.
 
-### 1. Authentication and Login
+### 🔐 1. Authentication and Login
 
 - Login page element validation.
 - Successful login flow.
@@ -82,7 +82,7 @@ The repository contains test classes covering the following application areas.
 - Forgot password link validation.
 - Login form validation and flow transitions.
 
-### 2. User Management
+### 👥 2. User Management
 
 - User invitation and role selection.
 - Resending and revoking invitations.
@@ -92,7 +92,7 @@ The repository contains test classes covering the following application areas.
 - User count and list validation.
 - Negative scenarios and access-control checks.
 
-### 3. Examinee Registration
+### 📝 3. Examinee Registration
 
 - Examinee list and registration form validation.
 - Successful registration scenarios.
@@ -103,7 +103,7 @@ The repository contains test classes covering the following application areas.
 - Search and pagination.
 - Cancel and end-to-end registration flows.
 
-### 4. Examination Management
+### 🩺 4. Examination Management
 
 - Examination list navigation.
 - Examinee search and status filtering.
@@ -114,7 +114,7 @@ The repository contains test classes covering the following application areas.
 - Required selection and validation scenarios.
 - Table, navigation, and responsive UI checks.
 
-### 5. Doctor Workflows
+### 👨‍⚕️ 5. Doctor Workflows
 
 - Doctor examination list navigation.
 - Examination type selection.
@@ -125,7 +125,7 @@ The repository contains test classes covering the following application areas.
 - Profile editing and field validation.
 - Data persistence checks.
 
-### 6. External Organization Workflows
+### 🏢 6. External Organization Workflows
 
 - External organization creation and management.
 - Required field and duplicate name validation.
@@ -136,7 +136,7 @@ The repository contains test classes covering the following application areas.
 - Filter and reset functionality.
 - Navigation, session, and responsive UI checks.
 
-### 7. UI/UX Validation
+### 🖥️ 7. UI/UX Validation
 
 - Page element and placeholder validation.
 - Responsive layout checks.
@@ -146,7 +146,7 @@ The repository contains test classes covering the following application areas.
 - Page load checks.
 - Keyboard navigation and accessibility-related checks.
 
-### 8. Security-Oriented Checks
+### 🔒 8. Security-Oriented Checks
 
 - SQL injection input scenarios.
 - Cross-site scripting (XSS) input scenarios.
@@ -161,7 +161,7 @@ Security-related UI automation checks do not replace dedicated penetration testi
 
 ---
 
-## Framework Design
+## 🏗️ Framework Design
 
 The project follows the **Page Object Model (POM)** design pattern.
 
@@ -176,7 +176,7 @@ This separation helps reduce duplicated code and makes test maintenance more man
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 lmes-lhp-selenium-automation/
@@ -237,7 +237,7 @@ lmes-lhp-selenium-automation/
 
 ---
 
-## Prerequisites
+## 📋 Prerequisites
 
 Install the following before running the automation suite:
 
@@ -268,7 +268,7 @@ Install the following before running the automation suite:
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
 ### 1. Clone the Repository
 
@@ -304,7 +304,7 @@ mvn clean test-compile
 
 ---
 
-## Configuration
+## ⚙️ Configuration
 
 The framework reads application and browser settings from:
 
@@ -359,7 +359,7 @@ ext_org.examination.url=https://your-test-environment-url
 
 ---
 
-## Running the Tests
+## ▶️ Running the Tests
 
 ### Run the Configured TestNG Suite
 
@@ -408,7 +408,7 @@ Set it to `false` to run with a visible browser window.
 
 ---
 
-## Test Reports and Screenshots
+## 📊 Test Reports and Screenshots
 
 The framework integrates **ExtentReports** to generate HTML execution reports.
 
@@ -438,7 +438,7 @@ Screenshots are also used by the reporting and test-support utilities. Check the
 
 ---
 
-## Browser Support
+## 🌐 Browser Support
 
 The WebDriver manager contains configuration for:
 
@@ -458,7 +458,7 @@ WebDriverManager is used to help configure the corresponding browser driver. Bro
 
 ---
 
-## Test Data and Security
+## 🛡️ Test Data and Security
 
 This project is intended for authorized QA testing only.
 
@@ -497,7 +497,7 @@ If credentials have already been committed to a Git repository, removing them fr
 
 ---
 
-## Troubleshooting
+## 🧩 Troubleshooting
 
 ### Maven dependency issues
 
@@ -537,7 +537,7 @@ Some scenarios create or update application records. Use suitable test data, che
 
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
 Potential areas for extending the framework include:
 
@@ -552,7 +552,7 @@ Potential areas for extending the framework include:
 
 ---
 
-## Author
+## 👩‍💻 Author
 
 **Kasuni Nanayakkara**  
 Software Quality Assurance Engineer
@@ -562,6 +562,6 @@ Software Quality Assurance Engineer
 *Project: Medical Examination Automation Platform (LMES)*  
 *Automation: Selenium WebDriver | Java | TestNG | Maven*
 
-## Project Association
+## 🤝 Project Association
 
 This project was developed as part of the QA automation activities associated with **Novestra (Pvt) Ltd**, for the Medical Examination Automation Platform developed for **Lanka Hospitals Corporation PLC**.
