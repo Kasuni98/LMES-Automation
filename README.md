@@ -563,3 +563,7 @@ Software Quality Assurance Engineer
 
 *Project: Medical Examination Automation Platform (LMES)*  
 *Automation: Selenium WebDriver | Java | TestNG | Maven*
+
+## Project Association
+
+This project was developed as part of the QA automation activities associated with **Novestra (Pvt) Ltd**, for the Medical Examination Automation Platform developed for **Lanka Hospitals Corporation PLC**.
