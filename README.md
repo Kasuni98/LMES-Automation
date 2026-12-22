@@ -8,7 +8,7 @@ The platform supports the medical examination lifecycle, including examinee regi
 
 The framework uses the **Page Object Model (POM)** with **TestNG** for test execution and **ExtentReports** for execution reporting.
 
-> **Note:** This repository contains automation code for a specific application environment. A valid application URL, authorized test accounts, OTP configuration, and compatible test data are required to execute the tests. Do not publish real credentials, OTPs, patient information, or confidential application URLs.
+> **Note:** This repository contains automation code for a specific application environment. A valid application URL, authorized test accounts, OTP configuration, and compatible test data are required to execute the tests. So, This repository does not contain any real user credentials, OTPs, patient information, or confidential application URLs. All sensitive information has been excluded to maintain data privacy, security, and confidentiality.
 
 ---
 
