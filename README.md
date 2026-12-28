@@ -1,6 +1,6 @@
 # 🏥 LMES Medical Examination Automation – Selenium WebDriver
 
-A Java-based Selenium WebDriver automation framework for validating key workflows of the **Medical Examination Automation Platform (LMES)** developed for **Lanka Hospitals Corporation PLC**.
+A **Java-based** **Selenium WebDriver automation framework** for validating key workflows of the **Medical Examination Automation Platform (LMES)** developed for **Lanka Hospitals Corporation PLC**.
 
 The platform supports the medical examination lifecycle, including examinee registration, examination setup and management, doctor-related workflows, external organization operations, and role-based access. This repository contains automated UI tests designed to validate important functional, usability, and security-related behaviours across the application.
 
